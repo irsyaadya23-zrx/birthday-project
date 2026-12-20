@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+:root {
+  --pink: #f8a8c8;
+  --pink-soft: #ffd6e7;
+  --pink-light: #fff0f5;
+  --bg: #fff8fb;
+  --pink-dark: #e879a9;
+  --purple: #dcc6f5;
+  --text: #594451;
+}
+
+@theme inline {
+  --color-brand: var(--pink);
+  --color-brand-soft: var(--pink-soft);
+  --color-brand-light: var(--pink-light);
+  --color-brand-dark: var(--pink-dark);
+  --color-brand-purple: var(--purple);
+  --color-ink: var(--text);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-montserrat), var(--font-jakarta), ui-sans-serif, sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* ───────── ambient CSS animations (murah, tidak memakai JS) ───────── */
+@keyframes heart-rise {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-8deg) scale(0.7);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--o, 0.7);
+  }
+  50% {
+    transform: translate3d(var(--drift, 20px), -55vh, 0) rotate(8deg) scale(1);
+  }
+  88% {
+    opacity: var(--o, 0.7);
+  }
+  100% {
+    transform: translate3d(calc(var(--drift, 20px) * -0.6), -112vh, 0) rotate(-6deg) scale(1.1);
+    opacity: 0;
+  }
+}
+.heart-float {
+  position: absolute;
+  bottom: -8%;
+  animation: heart-rise linear infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    transform: scale(0.3) rotate(0deg);
+    opacity: 0.15;
+  }
+  50% {
+    transform: scale(1) rotate(45deg);
+    opacity: 1;
+  }
+}
+.twinkle {
+  animation: twinkle ease-in-out infinite;
+}
+
+@keyframes cloud-drift {
+  from {
+    transform: translateX(-30vw);
+  }
+  to {
+    transform: translateX(130vw);
+  }
+}
+.cloud {
+  position: absolute;
+  left: 0;
+  animation: cloud-drift linear infinite;
+  will-change: transform;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--r, 0deg));
+  }
+  50% {
+    transform: translateY(-14px) rotate(calc(var(--r, 0deg) * -1));
+  }
+}
+.bob {
+  animation: bob ease-in-out infinite;
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+.sway {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: sway ease-in-out infinite;
+}
+
+@keyframes win-glow {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+.win-glow {
+  animation: win-glow ease-in-out infinite;
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin-slow {
+  animation: spin-slow 60s linear infinite;
+}
+
+@keyframes note-rise {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(0.6);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--nx, 20px), -90px) rotate(var(--nr, 20deg)) scale(1.1);
+    opacity: 0;
+  }
+}
+.note {
+  animation: note-rise ease-out infinite;
+}
+
+/* range input */
+.vol-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--pink-dark) var(--fill, 80%), #fff 0);
+  outline: none;
+}
+.vol-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--pink-dark);
+  box-shadow: 0 2px 6px rgb(232 121 169 / 0.4);
+  cursor: pointer;
+}
+.vol-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--pink-dark);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heart-float,
+  .twinkle,
+  .cloud,
+  .bob,
+  .sway,
+  .win-glow,
+  .spin-slow,
+  .note {
+    animation: none !important;
+  }
+  .heart-float {
+    opacity: 0.5;
+    bottom: 20%;
+  }
+}
